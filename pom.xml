@@ -10,7 +10,7 @@
         <version>4.0.0</version>
     </parent>
 
-    <groupId>org.fernandodev</groupId>
+    <groupId>org.fernandodev.shoppingcart</groupId>
     <artifactId>shopping-cart-hex-arch</artifactId>
     <version>1.0-SNAPSHOT</version>
     <packaging>pom</packaging>

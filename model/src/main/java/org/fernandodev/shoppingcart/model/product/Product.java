@@ -12,16 +12,19 @@ public class Product {
     private final ProductId id;
     private String name;
     private Money price;
+    private String description;
     private int availableStock;
     private ProductStatus status;
 
-    public Product(ProductId id, String name, Money price, int availableStock, ProductStatus status) {
+    public Product(ProductId id, String name, Money price, String description, int availableStock, ProductStatus status) {
         this.id = Objects.requireNonNull(id,"ProductId no puede ser null");
         validateName(name);
         validatePrice(price);
+        validateDescription(description);
 
         this.name = name;
         this.price = price;
+        this.description = description;
         this.availableStock = availableStock;
         this.status = status;
     }
@@ -48,11 +51,9 @@ public class Product {
     public void activate() {
         this.status = ProductStatus.ACTIVE;
     }
-
     public void deactivate() {
         this.status = ProductStatus.INACTIVE;
     }
-
     public boolean isActive() {
         return this.status == ProductStatus.ACTIVE;
     }
@@ -74,9 +75,15 @@ public class Product {
         }
     }
 
+    private void validateDescription(String desc) {
+        if(desc == null || desc.length() <= 10) {
+            throw new IllegalArgumentException("La descripción debe tener al menos 10 carácteres");
+        }
+    }
+
     private void validateStock(int stock) {
         if(stock < 0) {
-            throw new IllegalArgumentException("El stock no pued ser negativo");
+            throw new IllegalArgumentException("El stock no puede ser negativo");
         }
     }
 

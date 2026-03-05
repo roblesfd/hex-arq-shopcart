@@ -1,7 +1,10 @@
 package org.fernandodev.shoppingcart.model.cart;
 
+import lombok.Getter;
+import lombok.Setter;
 import lombok.experimental.Accessors;
 import org.fernandodev.shoppingcart.model.Money;
+import org.fernandodev.shoppingcart.model.customer.CustomerId;
 import org.fernandodev.shoppingcart.model.product.Product;
 import org.fernandodev.shoppingcart.model.product.ProductId;
 
@@ -12,11 +15,12 @@ import java.util.Objects;
 
 @Accessors(fluent = true)
 public class Cart {
-    private final CartId id;
+    @Getter
+    private final CustomerId id;
     private final Map<ProductId, CartItem> items = new LinkedHashMap<>();
     private CartStatus status;
 
-    public Cart(CartId id) {
+    public Cart(CustomerId id) {
         this.id = Objects.requireNonNull(id);
         this.status = CartStatus.OPEN;
     }
@@ -48,6 +52,15 @@ public class Cart {
         }
         this.status = CartStatus.CHECKED_OUT;
     }
+
+    public void cancel() {
+        ensureOpen();
+        if (this.status != CartStatus.CHECKED_OUT) {
+            throw new IllegalStateException("No se puede cancelar un carrito que no este abierto/pagado");
+        }
+        this.status = CartStatus.CANCELLED;
+    }
+
 
     private void ensureOpen() {
         if (status != CartStatus.OPEN) {

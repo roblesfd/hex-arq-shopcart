@@ -1,6 +1,7 @@
 package org.fernandodev.shoppingcart.model.order;
 
 import org.fernandodev.shoppingcart.model.Money;
+import org.fernandodev.shoppingcart.model.customer.CustomerId;
 
 import java.time.LocalDateTime;
 import java.util.Currency;
@@ -9,13 +10,14 @@ import java.util.Objects;
 
 public class Order {
     private final OrderId id;
+    private final CustomerId customerId;
     private final List<OrderItem> items;
     private final Money totalAmount;
     private OrderStatus status;
     private final LocalDateTime createdAt;
 
 
-    public Order(OrderId id,
+    public Order(OrderId id, CustomerId customerId,
                  List<OrderItem> items,
                  Currency currency) {
 
@@ -24,6 +26,7 @@ public class Order {
         }
 
         this.id = Objects.requireNonNull(id);
+        this.customerId = Objects.requireNonNull(customerId);
         this.items = List.copyOf(items);
         this.totalAmount = calculateTotal(currency);
         this.status = OrderStatus.CREATED;
