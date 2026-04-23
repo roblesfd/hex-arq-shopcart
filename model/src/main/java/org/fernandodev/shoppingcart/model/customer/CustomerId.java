@@ -1,10 +1,15 @@
 package org.fernandodev.shoppingcart.model.customer;
 
-public record CustomerId(int value) {
+import java.util.Objects;
+import java.util.UUID;
 
-    public CustomerId {
-        if (value < 1) {
-            throw new IllegalArgumentException("El valor debe ser un entero positivo");
-        }
-    }
+public record CustomerId(UUID value) {
+
+  public CustomerId {
+    Objects.requireNonNull(value, "'value' no puede ser null");
+  }
+
+  public static CustomerId random() {
+    return new CustomerId(UUID.randomUUID());
+  }
 }

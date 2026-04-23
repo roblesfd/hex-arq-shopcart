@@ -4,5 +4,5 @@ import org.fernandodev.shoppingcart.model.order.Order;
 import org.fernandodev.shoppingcart.model.order.OrderId;
 
 public interface GetOrderUseCase {
-    Order getOrder(OrderId orderId) throws OrderNotFoundException;
+  Order get(OrderId orderId) throws OrderNotFoundException;
 }

@@ -11,7 +11,7 @@
     </parent>
 
     <groupId>org.fernandodev.shoppingcart</groupId>
-    <artifactId>shopping-cart-hex-arch</artifactId>
+    <artifactId>parent</artifactId>
     <version>1.0-SNAPSHOT</version>
     <packaging>pom</packaging>
 
@@ -94,7 +94,7 @@
                         <goals>
                             <goal>check</goal>
                         </goals>
-                        <phase>validate</phase>
+                        <phase>verify</phase>
                     </execution>
                 </executions>
             </plugin>

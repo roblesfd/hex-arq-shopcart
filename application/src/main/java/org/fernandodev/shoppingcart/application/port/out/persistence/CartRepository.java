@@ -1,12 +1,13 @@
 package org.fernandodev.shoppingcart.application.port.out.persistence;
 
-import org.fernandodev.shoppingcart.model.cart.Cart;
-import org.fernandodev.shoppingcart.model.customer.CustomerId;
-
 import java.util.Optional;
+import org.fernandodev.shoppingcart.model.cart.Cart;
+import org.fernandodev.shoppingcart.model.cart.CartId;
 
 public interface CartRepository {
-    void save(Cart cart);
-    Optional<Cart> findByCustomerId(CustomerId customerId);
-    void deleteByCustomerId(CustomerId customerId);
+  void save(Cart cart);
+
+  Optional<Cart> findById(CartId cartId);
+
+  void deleteById(CartId cartId);
 }

@@ -6,17 +6,17 @@ import org.fernandodev.shoppingcart.model.customer.Customer;
 import org.fernandodev.shoppingcart.model.customer.CustomerId;
 
 public class CreateCustomerService implements CreateCustomerUseCase {
-    private final CustomerRepository customerRepository;
+  private final CustomerRepository customerRepository;
 
-    public CreateCustomerService(CustomerRepository customerRepository) {
-        this.customerRepository = customerRepository;
-    }
+  public CreateCustomerService(CustomerRepository customerRepository) {
+    this.customerRepository = customerRepository;
+  }
 
-    @Override
-    public Customer createCustomer(CustomerId customerId) {
-        Customer customer = new Customer(customerId);
-        customerRepository.save(customer);
+  @Override
+  public Customer create(CustomerId customerId) {
+    Customer customer = new Customer(customerId);
+    customerRepository.save(customer);
 
-        return customer;
-    }
+    return customer;
+  }
 }
